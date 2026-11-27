@@ -68,6 +68,7 @@
             <div class="brush-row"><div class="brush-buttons" role="group" aria-label="Historial de retocs"><button id="brush-undo" type="button" disabled>Desfés</button><button id="brush-redo" type="button" disabled>Refés</button></div><button id="brush-reset" type="button" disabled>Retall inicial</button></div>
             <p class="brush-hint">Mida del PNG: <output id="result-dimensions"></output></p>
             <p id="brush-note" class="brush-hint" role="status"></p>
+            <a class="controls-link" href="#controls-help" data-controls-help>Ajuda: ratolí, dits i teclat</a>
           </section>
         </section>
       </div>
@@ -77,6 +78,39 @@
       </div>
     </section>
     <aside class="first-run"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg><p><strong>La primera vegada pot trigar una mica més.</strong> Es descarrega el model d’IA. Necessites connexió a Internet; les imatges es processen al teu dispositiu.</p></aside>
+    <details class="help controls-help" id="controls-help">
+      <summary>Ajuda dels controls: ratolí, dits i teclat</summary>
+      <p>Primer, tria una imatge i prem <strong>Treu el fons</strong>. Quan aparegui el resultat, fes els moviments següents sobre la imatge de la dreta (o la de sota, en mòbil).</p>
+      <div class="controls-grid">
+        <section aria-labelledby="mouse-help-title">
+          <h2 id="mouse-help-title">Amb el ratolí</h2>
+          <dl>
+            <dt>Pintar o recuperar una zona</dt><dd>Prem <strong>Retoca les vores</strong> i tria <strong>Esborra</strong> o <strong>Restaura</strong>. Mantén premut el botó esquerre i arrossega. Un clic fa un punt; deixar anar el botó acaba el traç.</dd>
+            <dt>Moure la imatge ampliada</dt><dd>Fes zoom, prem <strong>Mou la imatge</strong> i arrossega amb el botó esquerre. Si cap eina està activa, arrossegar amb zoom també mou la imatge.</dd>
+            <dt>Moure sense sortir del pinzell</dt><dd>Amb el punter sobre la imatge, mantén premuda la <strong>barra d’espai</strong> i arrossega amb el botó esquerre. Deixa anar el ratolí i després l’espai per continuar pintant. També pots mantenir premut el <strong>botó central</strong> (prémer la rodeta) i arrossegar.</dd>
+            <dt>Retallar</dt><dd>Prem <strong>Retalla</strong>. Prem el botó esquerre en una cantonada de la zona que vols conservar, arrossega fins a l’altra i deixa’l anar. Revisa el rectangle i prem <strong>Aplica el retall</strong>. Pots dibuixar-ne un altre abans d’aplicar-lo.</dd>
+          </dl>
+        </section>
+        <section aria-labelledby="touch-help-title">
+          <h2 id="touch-help-title">Amb els dits · mòbil i tauleta</h2>
+          <dl>
+            <dt>Pintar amb un dit</dt><dd>Toca <strong>Retoca les vores</strong> i tria <strong>Esborra</strong> o <strong>Restaura</strong>. Recolza un dit sobre la zona i llisca’l. Aixeca’l per acabar el traç. Ajusta la mida i la suavitat amb els controls.</dd>
+            <dt>Moure amb un dit</dt><dd>Amplia la imatge amb <strong>+</strong>, toca <strong>Mou la imatge</strong> i arrossega-la amb un dit. Per tornar a pintar, toca <strong>Retoca les vores</strong>.</dd>
+            <dt>Moure amb dos dits mentre pintes</dt><dd>Amb zoom, recolza <strong>dos dits</strong> sobre la imatge i desplaça’ls junts per moure la vista. Aixeca tots dos abans de continuar pintant amb un dit. Aquest gest desplaça la imatge; per canviar el zoom, fes servir <strong>+</strong> i <strong>−</strong>.</dd>
+            <dt>Retallar amb un dit</dt><dd>Toca <strong>Retalla</strong>, recolza un dit en una cantonada i arrossega’l fins a l’altra. Aixeca’l i toca <strong>Aplica el retall</strong>. Si et resulta més còmode, escriu les mides als camps de píxels.</dd>
+            <dt>Desplaçar la pàgina</dt><dd>Llisca amb un dit <strong>fora del requadre de la imatge</strong>. Per fer-ho sobre el requadre, toca <strong>Enquadra</strong> (1×) i surt de l’eina activa: <strong>Acaba el pinzell</strong>, desactiva <strong>Mou la imatge</strong> o cancel·la el retall.</dd>
+          </dl>
+        </section>
+      </div>
+      <div class="controls-common">
+        <h2>Zoom, correccions i teclat</h2>
+        <p><strong>+</strong> amplia i <strong>−</strong> redueix la vista, d’1× a 8×. <strong>Enquadra</strong> torna a mostrar la imatge sencera. El zoom de l’editor es controla amb aquests botons; girar la rodeta o fer pinça no canvia aquest zoom.</p>
+        <p><strong>Desfés</strong> anul·la l’últim traç o retall; <strong>Refés</strong> el recupera. <strong>Retall inicial</strong> restaura el resultat de la IA i les seves dimensions. <strong>Restaura</strong> recupera la fotografia original, inclòs el fons si hi passes el pinzell.</p>
+        <dl class="key-help"><dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>Desfer amb la vista del resultat enfocada. Al Mac, <kbd>Cmd</kbd> + <kbd>Z</kbd>.</dd><dt><kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>Z</kbd></dt><dd>Refer amb la vista enfocada. Al Mac, fes servir <kbd>Cmd</kbd> en lloc de <kbd>Ctrl</kbd>.</dd><dt>Tecles de direcció</dt><dd>Moure la vista quan està ampliada i té el focus.</dd><dt><kbd>Esc</kbd></dt><dd>Cancel·lar la selecció de retall pendent quan la vista té el focus.</dd></dl>
+        <p>Per enfocar la vista sense pintar, prem <kbd>Tab</kbd> fins que el requadre del resultat quedi ressaltat. Amb ratolí, també pots activar <strong>Mou la imatge</strong> i clicar dins del requadre.</p>
+        <p>Quan acabis, prem <strong>Descarrega PNG</strong>: s’hi inclouen els retocs i els retalls aplicats. Moure o ampliar la vista no modifica la mida del fitxer.</p>
+      </div>
+    </details>
     <section class="notes" aria-label="Informació útil"><article><span aria-hidden="true">01</span><h2>La teva imatge és teva</h2><p>No pugem la fotografia a cap servidor. Tot el tractament es fa al navegador.</p></article><article><span aria-hidden="true">02</span><h2>A punt per reutilitzar</h2><p>Un PNG amb transparència, ideal per als teus dissenys, cartes i documents.</p></article><article><span aria-hidden="true">03</span><h2>El nom, com el coneixes</h2><p>Mantenim el nom i hi afegim <code>_sense_fons</code>. Així ho tens tot a mà.</p></article></section>
     <details class="help"><summary>Alguns consells per a un bon resultat</summary><p>Tria una imatge nítida amb el subjecte ben diferenciat del fons. Els cabells, els vidres, les ombres i els fons complexos poden requerir retocs en un editor. La IA no garanteix un retall perfecte.</p><p>Per limitar l’ús de memòria, reduïm les imatges que superen 2.560 píxels de costat. La mida de sortida s’indica abans del processament. En mòbils, el procés pot trigar més; mantén la pestanya oberta.</p><p>Els colors de la vista prèvia només ajuden a comprovar el retall: el PNG descarregat sempre té transparència.</p></details>
     <section class="privacy help" aria-labelledby="privacy-title">
@@ -95,6 +129,6 @@
     <p class="loading-note">La fotografia no s’envia a cap servidor. Aquesta finestra es tancarà automàticament quan tot estigui preparat.</p>
     <button id="loading-cancel" class="secondary" type="button">Cancel·la la descàrrega</button>
   </dialog>
-  <footer class="wrap"><span>Sense fons · Fet per donar espai a les teves idees.</span><nav aria-label="Recursos"><a href="README.md" target="_blank">Ajuda</a><a href="sense-fons.zip" download>Codi font</a><a href="vendor/IMG-LY-LICENSE.md" target="_blank">Llicència</a></nav></footer>
+  <footer class="wrap"><span>Sense fons · Fet per donar espai a les teves idees.</span><nav aria-label="Recursos"><a href="#controls-help" data-controls-help>Ajuda dels controls</a><a href="README.md" target="_blank">README</a><a href="sense-fons.zip" download>Codi font</a><a href="vendor/IMG-LY-LICENSE.md" target="_blank">Llicència</a></nav></footer>
 </body>
 </html>

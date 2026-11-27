@@ -215,3 +215,11 @@ document.querySelectorAll('[data-bg]').forEach(button => button.addEventListener
   document.querySelectorAll('[data-bg]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
 }));
 window.addEventListener('pagehide', () => { stopWorker(); });
+
+// Els accessos de l’editor i del peu obren la mateixa ajuda.
+function openControlsHelp() {
+  const help = document.getElementById('controls-help');
+  help.open = true;
+  help.querySelector('summary').focus({ preventScroll: true });
+}
+document.querySelectorAll('[data-controls-help]').forEach(link => link.addEventListener('click', openControlsHelp));

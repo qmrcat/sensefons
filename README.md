@@ -29,6 +29,12 @@ Per publicar-la, copia tots els fitxers i la carpeta `vendor` al teu allotjament
 
 El botó **Canvia la imatge** permet començar amb un altre fitxer. **Cancel·la** atura i destrueix el Worker de càlcul; després pots repetir el procés. No es descarrega automàticament cap resultat abans de prémer el botó.
 
+## Ajuda dels controls a la web
+
+Sota la taula de treball hi ha l’apartat desplegable **Ajuda dels controls: ratolí, dits i teclat**, disponible fins i tot abans de carregar una imatge. Els enllaços **Ajuda: ratolí, dits i teclat** de l’editor i **Ajuda dels controls** del peu obren aquest mateix apartat.
+
+Explica el clic i l’arrossegament per pintar, el moviment amb un dit o amb dos dits, espai + arrossegar, el botó central, el rectangle de retall i com desplaçar la pàgina en mòbil. També inclou el zoom amb els botons +/−, desfer i refer, les dreceres de teclat i com enfocar la vista sense fer cap traç. El gest de dos dits mou la imatge; el zoom de l’editor no es controla amb pinça ni amb la rodeta.
+
 ## Pinzell de retoc manual
 
 Després de treure el fons, prem **Retoca les vores**. El pinzell funciona amb ratolí, llapis i dit, directament sobre el resultat.
