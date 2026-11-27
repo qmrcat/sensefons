@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ca" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Treu el fons de les teves imatges des del navegador i descarrega un PNG transparent.">
+  <title>Sense fons · La teva imatge, protagonista</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="./" aria-label="Sense fons, inici"><img src="icon.svg" width="34" height="34" alt="">sense<span>fons</span><span class="brand-dot">.</span></a>
+    <button id="theme" class="theme-button" type="button" aria-label="Activa el tema clar"><span aria-hidden="true">◐</span><span id="theme-label">Tema clar</span></button>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <span class="eyebrow">MENYS FONS. MÉS IMATGE.</span>
+      <h1>Queda’t amb el que <em>importa.</em></h1>
+      <p>Elimina el fons d’una imatge i emporta’t un PNG transparent.<br class="desktop-break"> Sense registres, des del teu navegador.</p>
+    </section>
+
+    <section class="workspace" aria-label="Editor d’imatges">
+      <div class="workspace-heading"><h2>La teva taula de treball</h2><span class="local-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4 8 9 8 9s8-5 8-9V6z"/><path d="m8 12 3 3 5-6"/></svg>Processament local</span></div>
+      <div class="panels">
+        <section class="panel">
+          <div class="panel-heading"><h3>Original</h3><button id="replace" type="button" class="text-button" hidden>Canvia la imatge</button></div>
+          <button id="dropzone" type="button" class="image-stage dropzone" aria-label="Tria una imatge o arrossega-la aquí">
+            <span id="upload-prompt" class="placeholder">
+              <span class="upload-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="9" width="32" height="30" rx="5"/><circle cx="18" cy="19" r="3"/><path d="m10 33 10-10 8 8 5-5 7 7"/><path d="M36 4v10M31 9h10"/></svg></span>
+              <strong>Arrossega la imatge aquí</strong>
+              <span>o fes clic per triar un fitxer</span>
+              <span class="choose-label">Tria una imatge</span>
+              <small>JPG, PNG, WebP o AVIF · Fins a 30 MB</small>
+            </span>
+            <img id="original" alt="Imatge original seleccionada" hidden>
+          </button>
+          <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.png,.webp,.avif" hidden>
+          <p id="file-info" class="file-info">Tot comença amb una bona imatge.</p>
+        </section>
+        <section class="panel result-panel">
+          <div class="panel-heading"><h3>Sense fons</h3><span class="format-label">PNG transparent</span></div>
+          <div id="result-stage" class="image-stage checker" aria-busy="false">
+            <div id="result-placeholder" class="placeholder result-placeholder"><span class="cutout-icon" aria-hidden="true">✧</span><strong>El teu resultat, aquí</strong><span>El fons desapareix.<br>La teva imatge es queda.</span></div>
+            <div id="edit-viewport" class="edit-viewport" tabindex="0" role="region" aria-label="Resultat editable. Activa el pinzell per esborrar o restaurar; amb la vista enfocada, Control Z desfà i Control Majúscules Z refà." hidden>
+              <canvas id="edit-canvas" aria-label="Imatge sense fons amb els retocs aplicats"></canvas><span id="brush-cursor" aria-hidden="true" hidden></span><span id="crop-selection" aria-hidden="true" hidden></span>
+            </div>
+          </div>
+          <div class="preview-controls"><span>Fons de vista prèvia</span><div class="swatches" role="group" aria-label="Fons de vista prèvia"><button class="swatch checker" data-bg="transparent" aria-label="Transparent" aria-pressed="true"></button><button class="swatch white" data-bg="white" aria-label="Blanc" aria-pressed="false"></button><button class="swatch black" data-bg="black" aria-label="Negre" aria-pressed="false"></button></div></div>
+          <section id="retouch-tools" class="retouch-tools" aria-label="Retoc, navegació i retall" hidden>
+            <div class="editor-actions"><button id="brush-toggle" type="button" aria-pressed="false" aria-controls="brush-controls">Retoca les vores</button><button id="pan-toggle" type="button" aria-pressed="false">Mou la imatge</button><button id="crop-toggle" type="button" aria-pressed="false" aria-controls="crop-controls">Retalla</button></div>
+            <div class="brush-row"><span>Zoom <output id="zoom-value">1×</output></span><div class="brush-buttons" role="group" aria-label="Zoom de la imatge"><button id="zoom-out" type="button" aria-label="Redueix el zoom">−</button><button id="zoom-in" type="button" aria-label="Augmenta el zoom">+</button><button id="zoom-fit" type="button">Enquadra</button></div></div>
+            <p class="brush-hint">Per moure: «Mou la imatge» i arrossega. Amb el pinzell: espai + arrossegar, botó central o dos dits. Les tecles de direcció també mouen la vista quan té el focus.</p>
+            <div id="brush-controls" hidden>
+              <div class="brush-modes" role="group" aria-label="Eina de retoc"><button type="button" data-brush-mode="erase" aria-pressed="false">Esborra</button><button type="button" data-brush-mode="restore" aria-pressed="false">Restaura</button></div>
+              <label class="brush-range" for="brush-size">Mida <output id="brush-size-value" for="brush-size">40 px</output><input id="brush-size" type="range" min="2" max="300" value="40"></label>
+              <label class="brush-range" for="brush-softness">Suavitat <output id="brush-softness-value" for="brush-softness">35%</output><input id="brush-softness" type="range" min="0" max="100" value="35"></label>
+              <p class="brush-hint">Esborra fa transparent la zona. Restaura recupera l’original, inclòs el fons si hi passes. En mòbil, torna a 1× i acaba el pinzell per desplaçar la pàgina amb el dit.</p>
+            </div>
+            <div id="crop-controls" hidden>
+              <p class="brush-hint">Arrossega sobre la imatge per seleccionar el rectangle que vols conservar, o ajusta’n les mides en píxels.</p>
+              <div class="crop-fields"><label for="crop-x">Esquerra<input id="crop-x" type="number" min="0" step="1" inputmode="numeric"></label><label for="crop-y">Dalt<input id="crop-y" type="number" min="0" step="1" inputmode="numeric"></label><label for="crop-width">Amplada<input id="crop-width" type="number" min="1" step="1" inputmode="numeric"></label><label for="crop-height">Alçada<input id="crop-height" type="number" min="1" step="1" inputmode="numeric"></label></div>
+              <div class="brush-row"><button id="crop-apply" type="button" disabled>Aplica el retall</button><button id="crop-cancel" type="button">Cancel·la el retall</button></div>
+            </div>
+            <div class="brush-row"><div class="brush-buttons" role="group" aria-label="Historial de retocs"><button id="brush-undo" type="button" disabled>Desfés</button><button id="brush-redo" type="button" disabled>Refés</button></div><button id="brush-reset" type="button" disabled>Retall inicial</button></div>
+            <p class="brush-hint">Mida del PNG: <output id="result-dimensions"></output></p>
+            <p id="brush-note" class="brush-hint" role="status"></p>
+          </section>
+        </section>
+      </div>
+      <div class="actionbar">
+        <div id="status" role="status" aria-live="polite"><strong id="status-title">A punt quan tu vulguis</strong><span id="status-detail">Tria una imatge per començar.</span><progress id="progress" max="100" hidden aria-label="Progrés del processament"></progress></div>
+        <div class="actions"><button id="cancel" class="secondary" type="button" hidden>Cancel·la</button><button id="remove" class="primary" type="button" disabled><span aria-hidden="true">✧</span> Treu el fons</button><button id="download" class="secondary" type="button" disabled>Descarrega PNG</button></div>
+      </div>
+    </section>
+    <aside class="first-run"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg><p><strong>La primera vegada pot trigar una mica més.</strong> Es descarrega el model d’IA. Necessites connexió a Internet; les imatges es processen al teu dispositiu.</p></aside>
+    <section class="notes" aria-label="Informació útil"><article><span aria-hidden="true">01</span><h2>La teva imatge és teva</h2><p>No pugem la fotografia a cap servidor. Tot el tractament es fa al navegador.</p></article><article><span aria-hidden="true">02</span><h2>A punt per reutilitzar</h2><p>Un PNG amb transparència, ideal per als teus dissenys, cartes i documents.</p></article><article><span aria-hidden="true">03</span><h2>El nom, com el coneixes</h2><p>Mantenim el nom i hi afegim <code>_sense_fons</code>. Així ho tens tot a mà.</p></article></section>
+    <details class="help"><summary>Alguns consells per a un bon resultat</summary><p>Tria una imatge nítida amb el subjecte ben diferenciat del fons. Els cabells, els vidres, les ombres i els fons complexos poden requerir retocs en un editor. La IA no garanteix un retall perfecte.</p><p>Per limitar l’ús de memòria, reduïm les imatges que superen 2.560 píxels de costat. La mida de sortida s’indica abans del processament. En mòbils, el procés pot trigar més; mantén la pestanya oberta.</p><p>Els colors de la vista prèvia només ajuden a comprovar el retall: el PNG descarregat sempre té transparència.</p></details>
+    <section class="privacy help" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Privacitat i Internet</h2>
+      <p>Les fotografies i els resultats es processen localment al teu dispositiu: no s’envien a cap servidor. No hi ha analítica ni comptes d’usuari a l’aplicació. Només es desa la preferència de tema; les imatges no es desen a l’emmagatzematge del navegador.</p>
+      <p><strong>Autònoma no vol dir completament fora de línia.</strong> La interfície i les biblioteques JavaScript s’inclouen a la web, però el model d’IA i el motor WebAssembly es descarreguen de <code>staticimgly.com</code> quan prems «Treu el fons». El model ocupa aproximadament 44,3 MB i el motor, 11,8 MB més. El proveïdor rep les peticions de descàrrega d’aquests recursos, no la fotografia.</p>
+      <p>La primera vegada pot trigar uns minuts. Un popup t’indica què s’està carregant i es tanca automàticament quan els recursos estan preparats. El navegador pot reutilitzar-los des de la memòria cau, però no es garanteix el funcionament sense Internet. Mentre no cancel·lis ni tanquis la pàgina, el motor reutilitza el model entre imatges.</p>
+    </section>
+  </main>
+  <dialog id="loading-dialog" class="loading-dialog" aria-labelledby="loading-title" aria-describedby="loading-description">
+    <span class="eyebrow">PREPARANT L’EINA</span>
+    <h2 id="loading-title">Carregant la biblioteca…</h2>
+    <p id="loading-description">Descarreguem el motor i el model d’IA per processar la imatge al teu dispositiu. La primera vegada pot trigar uns minuts.</p>
+    <div class="loading-status" role="status" aria-live="polite"><p id="loading-detail">Carregant la biblioteca JavaScript.</p></div>
+    <progress id="loading-progress" max="100" aria-label="Progrés de descàrrega del recurs"></progress>
+    <p class="loading-note">La fotografia no s’envia a cap servidor. Aquesta finestra es tancarà automàticament quan tot estigui preparat.</p>
+    <button id="loading-cancel" class="secondary" type="button">Cancel·la la descàrrega</button>
+  </dialog>
+  <footer class="wrap"><span>Sense fons · Fet per donar espai a les teves idees.</span><nav aria-label="Recursos"><a href="README.md" target="_blank">Ajuda</a><a href="sense-fons.zip" download>Codi font</a><a href="vendor/IMG-LY-LICENSE.md" target="_blank">Llicència</a></nav></footer>
+</body>
+</html>
